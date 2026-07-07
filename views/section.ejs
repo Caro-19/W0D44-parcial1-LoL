@@ -1,0 +1,40 @@
+<%
+  var title = currentSection.label + " - LoL Champions";
+  var body = `
+  <section class="page-hero" style="--accent: ${currentSection.color}">
+    <div class="page-hero-bg"></div>
+    <div class="page-hero-content">
+      <a href="/" class="back-link">← Volver al inicio</a>
+      <div class="page-hero-icon">${currentSection.icon}</div>
+      <h1 class="page-hero-title">${currentSection.label}</h1>
+      <p class="page-hero-sub">${champions.length} campeón${champions.length !== 1 ? 'es' : ''} en este rol</p>
+    </div>
+  </section>
+
+  <section class="champions-section">
+    <div class="champions-grid">
+      ${champions.map(c => `
+        <a href="/champion/${c._id}" class="champion-card" style="--accent: ${currentSection.color}">
+          <div class="champion-card-img">
+            <img src="${c.img}" alt="${c.name}" loading="lazy">
+            <div class="champion-card-overlay"></div>
+            <span class="difficulty-badge difficulty-${c.difficulty.toLowerCase()}">${c.difficulty}</span>
+          </div>
+          <div class="champion-card-body">
+            <h3 class="champion-name">${c.name}</h3>
+            <p class="champion-title">${c.title}</p>
+            <div class="champion-meta">
+              <span class="champion-region">🌍 ${c.region}</span>
+            </div>
+            <p class="champion-desc">${c.description.slice(0, 90)}...</p>
+            <div class="champion-card-footer">
+              <span class="view-more">Ver más →</span>
+            </div>
+          </div>
+        </a>
+      `).join('')}
+    </div>
+  </section>
+`;
+%>
+<%- include('partials/layout', { title, body }) %>

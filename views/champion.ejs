@@ -1,0 +1,48 @@
+<%
+  var title = champion.name + " - LoL Champions";
+  var body = `
+  <section class="detail-hero" style="--accent: ${currentSection.color}">
+    <div class="detail-hero-bg" style="background-image: url(${champion.img})"></div>
+    <div class="detail-hero-gradient"></div>
+    <div class="detail-hero-content">
+      <a href="/section/${champion.section}" class="back-link">← Volver a ${currentSection.label}</a>
+    </div>
+  </section>
+
+  <section class="detail-body">
+    <div class="detail-layout">
+      <div class="detail-img-col">
+        <img src="${champion.img}" alt="${champion.name}" class="detail-img">
+        <a href="${champion.link}" target="_blank" class="btn-riot">
+          Ver en League of Legends ↗
+        </a>
+      </div>
+      <div class="detail-info-col">
+        <p class="detail-eyebrow">${currentSection.icon} ${currentSection.label}</p>
+        <h1 class="detail-name">${champion.name}</h1>
+        <p class="detail-title-text">${champion.title}</p>
+
+        <div class="detail-divider"></div>
+
+        <p class="detail-description">${champion.description}</p>
+
+        <div class="detail-stats">
+          <div class="stat-item">
+            <span class="stat-label">Región</span>
+            <span class="stat-value">🌍 ${champion.region}</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Dificultad</span>
+            <span class="stat-value difficulty-${champion.difficulty.toLowerCase()}">${champion.difficulty}</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Rol</span>
+            <span class="stat-value">${currentSection.icon} ${currentSection.label}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+`;
+%>
+<%- include('partials/layout', { title, body }) %>

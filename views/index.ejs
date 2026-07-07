@@ -1,0 +1,34 @@
+<%
+  var title = "League of Legends - Champions";
+  var body = `
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-particles">
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span>
+    </div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Bienvenido al universo de</p>
+      <h1 class="hero-title">League of<br><em>Legends</em></h1>
+      <p class="hero-sub">Explora los ${total} campeones del juego, organizados por rol</p>
+      <div class="hero-divider"></div>
+    </div>
+  </section>
+
+  <section class="sections-grid">
+    <h2 class="section-heading">Elige tu rol</h2>
+    <div class="cards-grid">
+      ${sections.map(s => `
+        <a href="/section/${s.id}" class="role-card" style="--accent: ${s.color}">
+          <div class="role-card-glow"></div>
+          <span class="role-icon">${s.icon}</span>
+          <h3>${s.label}</h3>
+          <div class="role-line"></div>
+          <span class="role-cta">Ver campeones →</span>
+        </a>
+      `).join('')}
+    </div>
+  </section>
+`;
+%>
+<%- include('partials/layout', { title, body }) %>

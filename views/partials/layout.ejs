@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= typeof title !== 'undefined' ? title : 'League of Legends - Champions' %></title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <a href="/" class="nav-logo">
+      <span class="logo-text">LoL <em>Campeones</em></span>
+    </a>
+    <ul class="nav-menu">
+      <% const navSections = typeof sections !== 'undefined' ? sections : [] %>
+      <% navSections.forEach(s => { %>
+        <li>
+          <a href="/section/<%= s.id %>" class="nav-link <%= typeof currentSection !== 'undefined' && currentSection.id === s.id ? 'active' : '' %>">
+            <span class="nav-icon"><%= s.icon %></span>
+            <%= s.label %>
+          </a>
+        </li>
+      <% }) %>
+    </ul>
+    <a href="/" class="nav-home-btn">Inicio</a>
+  </nav>
+
+  <main>
+    <%- body %>
+  </main>
+
+  <footer class="footer">
+    <p>League of Legends &copy; 2026 &mdash; Trabajo Práctico Aplicaciones Híbridas</p>
+    <p class="footer-sub">Creadora Carol Torrez</p>
+  </footer>
+
+</body>
+</html>

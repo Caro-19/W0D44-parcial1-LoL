@@ -1,0 +1,22 @@
+{
+  "name": "lol-champions-api",
+  "version": "1.0.0",
+  "description": "Parcial 1 - Aplicaciones Híbridas - API de campeones de League of Legends con clientes",
+  "main": "app.js",
+  "type": "module",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node --watch app.js",
+    "seed": "node seed.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "ejs": "^5.0.2",
+    "express": "^5.2.1",
+    "mongodb": "^6.10.0",
+    "morgan": "^1.10.1"
+  }
+}
